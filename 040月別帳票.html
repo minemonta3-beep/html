@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>03印刷.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h2 id="スマイル訪問看護月別一覧での帳票類一覧">スマイル訪問看護月別一覧での帳票類一覧</h2>
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>名称</th>
+<th>概要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>そのまま</td>
+<td>月別一覧画面の見たままを印刷</td>
+</tr>
+<tr>
+<td>2</td>
+<td>週間介護計画</td>
+<td>週間スケジュール（kango_weekly_plan）を印刷</td>
+</tr>
+<tr>
+<td>3</td>
+<td>予定確認票</td>
+<td>計画のみをコンパクト様式で出力</td>
+</tr>
+<tr>
+<td>4</td>
+<td>実績確認票</td>
+<td>実績のみをコンパクト様式で出力</td>
+</tr>
+<tr>
+<td>5</td>
+<td>実績確認票（提出用）</td>
+<td>居宅提出用に出力順を調整</td>
+</tr>
+<tr>
+<td>6</td>
+<td>実績確認票（チェック用）</td>
+<td>事業所内チェック用</td>
+</tr>
+<tr>
+<td>7</td>
+<td>居宅別利用者一覧</td>
+<td>居宅別に当月実績利用者を一覧印刷</td>
+</tr>
+<tr>
+<td>8</td>
+<td>実績報告書（鑑）</td>
+<td>提供票送付時の鑑として利用</td>
+</tr>
+<tr>
+<td>9</td>
+<td>実績報告書（鑑）2</td>
+<td>8と同様（コメント追加可）</td>
+</tr>
+<tr>
+<td>10</td>
+<td>提供票</td>
+<td>一般的な提供票を印刷</td>
+</tr>
+<tr>
+<td>11</td>
+<td>提供票別表</td>
+<td>一般的な提供票別表を印刷</td>
+</tr>
+<tr>
+<td>12</td>
+<td>提供票＋提供票別表</td>
+<td>10と11を同時印刷</td>
+</tr>
+<tr>
+<td>13</td>
+<td>提供票＋別表（1枚もの）</td>
+<td>A4 1枚に収まる独自様式</td>
+</tr>
+<tr>
+<td>14</td>
+<td>提供票（計画）</td>
+<td>計画のみを提供票様式で印刷</td>
+</tr>
+<tr>
+<td>15</td>
+<td>提供票別表（計画）</td>
+<td>計画のみを別表様式で印刷</td>
+</tr>
+<tr>
+<td>16</td>
+<td>提供票＋提供票別表（計画）</td>
+<td>14と15を同時印刷</td>
+</tr>
+<tr>
+<td>17</td>
+<td>提供票＋別表（1枚もの）（計画）</td>
+<td>計画のみを1枚様式で印刷</td>
+</tr>
+<tr>
+<td>18</td>
+<td>利用者別月間カレンダー</td>
+<td>利用者ごとの計画をカレンダー形式で印刷</td>
+</tr>
+<tr>
+<td>19</td>
+<td>担当者別月間カレンダー</td>
+<td>担当者ごとの計画をカレンダー形式で印刷</td>
+</tr>
+<tr>
+<td>20</td>
+<td>訪問実績一覧表</td>
+<td>医療保険向けの実績一覧</td>
+</tr>
+<tr>
+<td>21</td>
+<td>担当者別訪問一覧</td>
+<td>担当者ごとの訪問一覧と回数集計</td>
+</tr>
+<tr>
+<td>22</td>
+<td>利用者別訪問一覧</td>
+<td>利用者単位で集計</td>
+</tr>
+<tr>
+<td>23</td>
+<td>日別訪問一覧</td>
+<td>日単位で集計</td>
+</tr>
+<tr>
+<td>24</td>
+<td>利用実績表</td>
+<td>加算・年齢・要介護別に集計</td>
+</tr>
+<tr>
+<td>25</td>
+<td>利用実績表（新規利用者）</td>
+<td>新規利用者のみ集計</td>
+</tr>
+<tr>
+<td>26</td>
+<td>開始転帰一覧</td>
+<td>開始利用者情報を一覧印刷</td>
+</tr>
+<tr>
+<td>27</td>
+<td>終了転帰一覧</td>
+<td>終了利用者情報を一覧印刷</td>
+</tr>
+<tr>
+<td>28</td>
+<td>利用者別看護記録</td>
+<td>バイタル・看護記録一覧</td>
+</tr>
+<tr>
+<td>29</td>
+<td>月間コード集計表（利用者別）</td>
+<td>利用者別コード集計</td>
+</tr>
+<tr>
+<td>30</td>
+<td>月間コード集計表（担当者別）</td>
+<td>担当者別コード集計</td>
+</tr>
+<tr>
+<td>31</td>
+<td>月間コード集計表（全利用者対象）</td>
+<td>全利用者合計</td>
+</tr>
+<tr>
+<td>32</td>
+<td>月間コード集計表（選択利用者）</td>
+<td>選択利用者のみ合計</td>
+</tr>
+<tr>
+<td>33</td>
+<td>年間コード集計表（担当者別）</td>
+<td>年間の担当者別集計</td>
+</tr>
+<tr>
+<td>34</td>
+<td>サービス提供記録簿</td>
+<td>1日1枚形式で印刷</td>
+</tr>
+<tr>
+<td>35</td>
+<td>フローシート（看護記録）</td>
+<td>3日1枚形式</td>
+</tr>
+<tr>
+<td>36</td>
+<td>フローシート（ADL記録）</td>
+<td>ADL記録版</td>
+</tr>
+<tr>
+<td>37</td>
+<td>フローシート（リハ記録）</td>
+<td>リハ記録版</td>
+</tr>
+<tr>
+<td>38</td>
+<td>フローシート（全）</td>
+<td>看護・ADL・リハをまとめて印刷</td>
+</tr>
+<tr>
+<td>39</td>
+<td>参加予定者一覧（Excel）</td>
+<td>Aタイプ/Bタイプで出力</td>
+</tr>
+<tr>
+<td>40</td>
+<td>担当者別計画出力（Excel）</td>
+<td>担当者ごとにExcel出力</td>
+</tr>
+<tr>
+<td>41</td>
+<td>売上出力（担当者別）</td>
+<td>担当者別実績CSV</td>
+</tr>
+<tr>
+<td>42</td>
+<td>実績CSV出力</td>
+<td>当月実績CSV</td>
+</tr>
+<tr>
+<td>43</td>
+<td>コードCSV出力</td>
+<td>年間実績コードCSV</td>
+</tr>
+<tr>
+<td>44</td>
+<td>実人数回数CSV出力</td>
+<td>年間の各種数量CSV</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="帳票データソースと共通化の構造マップ">帳票：データソースと共通化の構造マップ</h2>
+<h3 id="1-画面コピー週間計画系no12">1. 画面コピー・週間計画系（No.1、2）</h3>
+<ul>
+<li><strong>1. そのまま：</strong> 画面をそのまま印刷。</li>
+<li><strong>2. 週間介護計画：</strong> <code>kango_weekly_plan</code>（週間スケジュール）から出力。</li>
+<li>
+<blockquote>
+<p><strong>Web化のポイント：</strong> 「1. そのまま」は、Webブラウザの標準印刷機能（CSSの <code>@media print</code>）をうまく設計するだけで、特別なPDF生成プログラムを作らずに綺麗に出力可能です。</p>
+</blockquote>
+</li>
+</ul>
+<h3 id="2-確認票グループno3620">2. 「確認票」グループ（No.3〜6、20）</h3>
+<ul>
+<li><strong>3. 予定確認票：</strong> <code>kango_monthly_plan</code>（計画）</li>
+<li><strong>4〜6. 実績確認票（通常・提出用・チェック用）：</strong> <code>kango_jisseki</code>（実績）</li>
+<li><strong>20. 訪問実績一覧表：</strong> 実績確認票からサービスコードを除外したもの（主に医療用）</li>
+<li>
+<blockquote>
+<p><strong>Web化のポイント：</strong> これらはすべて「提供票をコンパクトにしたスマイルワン独自の共通レイアウト」です。<strong>1つのPDFテンプレート（枠組み）を共通化</strong>し、データ元（計画か実績か）や、引数（出力順、項目表示ON/OFF）によって中身をスイッチする設計にすることで、開発本数を5本から「実質1本（設定分岐あり）」に削減できます。</p>
+</blockquote>
+</li>
+</ul>
+<h3 id="3-居宅ケアマネ提出連絡系no713">3. 居宅（ケアマネ）提出・連絡系（No.7〜13）</h3>
+<ul>
+<li><strong>7. 居宅別利用者一覧 / 8〜9. 実績報告書（鑑）1・2：</strong> 居宅ごとに実績のある利用者をグルーピング。</li>
+<li><strong>10. 提供票 / 11. 提供票別表 / 12. セット印刷：</strong> 国保連・居宅用の標準様式。</li>
+<li><strong>13. 提供票＋別表（1枚もの）：</strong> 行数が少ない場合にA41枚に収めるスマイルワン独自コンポ。</li>
+<li>
+<blockquote>
+<p><strong>Web化のポイント：</strong> 13番の「1枚もの」は、現場でFAXや郵送の枚数を減らすために超重宝されているはずです。Web化する際も、行数をカウントして自動で「1枚ものレイアウト」に流し込むロジックを組むと、現場の感動ポイントになります。</p>
+</blockquote>
+</li>
+</ul>
+<h3 id="4-提供票計画フェーズ系no1417">4. 提供票（計画フェーズ）系（No.14〜17）</h3>
+<ul>
+<li><strong>14. 提供票 / 15. 別表 / 16. セット / 17. 1枚もの：</strong> データ元が <code>kango_monthly_plan</code> になったもの。</li>
+<li>
+<blockquote>
+<p><strong>Web化のポイント：</strong> 「3. 居宅連絡系（実績）」と<strong>全く同じレイアウト（PDFテンプレート）を100%使い回せます。</strong></p>
+</blockquote>
+</li>
+</ul>
+<h3 id="5-カレンダー訪問一覧集計記録簿csvno1844">5. カレンダー・訪問一覧・集計・記録簿・CSV（No.18〜44）</h3>
+<ul>
+<li>前回整理した通り、軸の切り替え（利用者・担当者・日別）や、記録マスタ連動のフローシート、個別要望のCSV群となります。</li>
+</ul>
+<hr>
+<h2 id="運用部門との仕分け作戦会議に向けたおすすめの進め方">運用部門との「仕分け作戦会議」に向けたおすすめの進め方</h2>
+<p>これだけ綺麗にグループ化ができるため、他メンバーや運用部門の皆様と相談される際は、以下の3ステップで進めると時間が大幅に短縮できます。</p>
+<ol>
+<li><strong>「レイアウトの共通化（1本化）」を先に合意する</strong></li>
+</ol>
+<ul>
+<li>例：「提供票（実績）」と「提供票（計画）」は、画面上のデータが違うだけで印刷物は同じなので、システム的には1つにまとめます、と伝える。</li>
+</ul>
+<ol start="2">
+<li><strong>「確認票（3〜6）」の運用設定をWebの画面上でやるか、PDF側で分けるかを決める</strong></li>
+</ol>
+<ul>
+<li>スマイルワンでは「提出用」「チェック用」とボタン（メニュー）が分かれていますが、Web版では「実績確認票」という1つのPDF出力画面の中に、<strong>【□ 出力順を居宅別にする】【□ 内部用項目を含める】といったチェックボックス（オプション）を付ける形に統合</strong>した方が、メニューがスッキリして使いやすくなる可能性があります。</li>
+</ul>
+<ol start="3">
+<li><strong>個別要望CSV（41〜44）の棚卸し</strong></li>
+</ol>
+<ul>
+<li>特定の法人様向けのCSVが、今の自社の標準運用でも本当に必要なのかどうかを仕分ける。</li>
+</ul>
+
+</body>
+</html>
